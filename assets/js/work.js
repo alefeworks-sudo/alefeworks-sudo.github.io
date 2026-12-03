@@ -6,6 +6,7 @@
     { id: "motion", nome: "Motion Graphics" },
     { id: "reels", nome: "Reels & Social" },
     { id: "product", nome: "Product & UGC Ads" },
+    { id: "business", nome: "Brand & Business" },
     { id: "documentary", nome: "Documentary" },
     { id: "youtube", nome: "YouTube" },
   ];
