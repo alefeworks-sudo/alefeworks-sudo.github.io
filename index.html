@@ -28,9 +28,15 @@
     .hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2.8rem, 7.4vw, 5.8rem); line-height: 1; text-transform: uppercase; margin: 22px 0 18px; }
     .hero h1 span { display: inline-block; background: var(--accent); color: var(--on-accent); padding: .02em .22em .06em; margin-top: .12em; font-size: .62em; white-space: nowrap; }
     .hero p { color: var(--muted); max-width: 560px; font-size: clamp(1rem, 1.5vw, 1.12rem); }
-    .intro { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--edge); box-shadow: 0 0 0 4px rgba(42, 229, 50, .08), 0 24px 60px rgba(0, 0, 0, .5); background: #000; }
-    .intro video { width: 100%; aspect-ratio: 16 / 9; }
-    .intro__label { position: absolute; top: 12px; left: 12px; font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; background: rgba(19, 19, 19, .85); color: var(--accent); padding: .35em .8em; border-radius: 6px; pointer-events: none; }
+    /* 3 destaques no topo: o do meio maior e mais alto */
+    .destaques { display: grid; grid-template-columns: 1fr 1.18fr 1fr; gap: 14px; align-items: center; }
+    .dest { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 9 / 16; background: var(--card); outline: 1.5px solid var(--edge); box-shadow: 0 24px 50px rgba(0, 0, 0, .55); text-align: left; transition: transform .25s, outline-color .25s, box-shadow .25s; }
+    .dest:nth-child(2) { outline-color: var(--accent); box-shadow: 0 0 0 4px rgba(42, 229, 50, .10), 0 0 40px rgba(42, 229, 50, .22), 0 24px 50px rgba(0, 0, 0, .55); }
+    .dest:hover { transform: translateY(-4px); outline-color: var(--accent); }
+    .dest img { width: 100%; height: 100%; object-fit: cover; }
+    .dest__info { position: absolute; inset: auto 0 0 0; padding: 36px 10px 10px; background: linear-gradient(transparent, rgba(19, 19, 19, .92)); }
+    .dest__info b { display: block; font-size: .8rem; line-height: 1.2; }
+    .dest__info span { font-family: var(--mono); font-size: .62rem; color: var(--accent); letter-spacing: .06em; text-transform: uppercase; }
     @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
     .stats { display: flex; flex-wrap: wrap; gap: 28px 48px; margin-top: 32px; }
     .stat b { display: block; font-family: var(--display); font-weight: 400; font-size: 2.4rem; line-height: 1; color: var(--accent); }
@@ -77,10 +83,7 @@
       <p>Cinematic AI video, motion graphics, short-form reels, product ads and documentaries. Story-first editing, clean animation and sound design. Tap any video to watch it here.</p>
       <div class="stats" id="stats"></div>
     </div>
-    <div class="intro" id="intro">
-      <video src="assets/videos/alefe-moura-intro.mp4" poster="assets/videos/alefe-moura-intro-thumb.jpg" controls playsinline preload="metadata"></video>
-      <span class="intro__label">Meet Álefe</span>
-    </div>
+    <div class="destaques" id="destaques" aria-label="Featured work"></div>
   </header>
 
   <nav class="tabs" aria-label="Categories"><div class="tabs__in" id="tabs"></div></nav>
@@ -94,7 +97,7 @@
     <div class="modal__nav"><button id="prev">Prev</button><span id="count"></span><button id="next">Next</button></div>
   </div>
 
-  <script src="assets/js/videos.js"></script>
-  <script src="assets/js/work.js"></script>
+  <script src="assets/js/videos.js?v=3"></script>
+  <script src="assets/js/work.js?v=3"></script>
 </body>
 </html>

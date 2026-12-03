@@ -1,6 +1,8 @@
 /* Vídeos do portfólio do Álefe Moura (ordem = ordem na página). Último argumento false = 16:9; sem ele = vertical 9:16.
    Os 28 vídeos que ele e a Emilly mandaram + extras em inglês só dele (do portfólio da Raiane e do Pedro). */
 const V = (slug, titulo, categoria, vertical = true) => ({ titulo, categoria, vertical, src: `assets/videos/${slug}.mp4`, poster: `assets/videos/${slug}-thumb.jpg` });
+/* 3 vídeos em destaque no topo, no lugar do vídeo de apresentação (Pedro, 3/12: a apresentação ainda vai ser editada) */
+const DESTAQUES = ["vanta-sneaker-spec-ad", "grandma-road-rage-ai", "minotauro-energy-ad"];
 const VIDEOS = [
   V("wanderlust-ai-travel", "Wanderlust · Cinematic AI Travel", "ai"),
   V("vanta-sneaker-spec-ad", "VANTA Sneaker · AI Product Ad", "ai"),
